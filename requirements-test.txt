@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest==9.2.0
+playwright==1.66.1
+pypdf==6.13.3
+httpx==0.28.1

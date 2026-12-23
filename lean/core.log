@@ -1,0 +1,61 @@
+MAAT.Fermion.bound (x : MAAT.Four) (h : MAAT.N x = 1) :
+  36 * MAAT.Fermion.purity (MAAT.Fermion.gamma₂ x) ≤ 1 + 20 * MAAT.Fermion.purity (MAAT.Fermion.gamma₁ x)
+'MAAT.Fermion.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MAAT.Fermion.real_classification (X : MAAT.Four) (n : MAAT.N X = 1) :
+  36 * MAAT.Fermion.p₂ X = 1 + 20 * MAAT.Fermion.p₁ X ↔ MAAT.Orbit 1 X ∨ MAAT.Fermion.paired X
+'MAAT.Fermion.real_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBox.Free.complex_max :
+  IsGreatest {p | ∃ z, PairBox.Free.Feasible (PairBox.Free.mag z) ∧ PairBox.Free.cv z = p} (89 / 972)
+'PairBox.Free.complex_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBox.Free.complex_gap (x : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag x)) :
+  ∑ i, PairBox.Free.loss ‖x i‖ ≤ 9720 * (89 / 972 - PairBox.Free.cv x)
+'PairBox.Free.complex_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBox.Free.enhanced_gap (z : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag z)) :
+  ∑ i, PairBox.Free.loss ‖z i‖ + 1080 * PairBox.Free.penalty z ≤ 9720 * (89 / 972 - PairBox.Free.cv z)
+'PairBox.Free.enhanced_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBox.Free.spectrum108 (z : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag z))
+  (v : PairBox.Free.cv z = 89 / 972) :
+  (108 • PairBox.Free.gamma2 z).charpoly =
+    (Polynomial.X - 25) * (Polynomial.X - 9) ^ 5 * (Polynomial.X - 1) ^ 38 * Polynomial.X
+'PairBox.Free.spectrum108' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBox.Free.complex_iff (z : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag z)) :
+  PairBox.Free.cv z = 89 / 972 ↔
+    (∃ p, PairBox.Free.rel (PairBox.Free.mag z) p = PairBox.witness √(1 / 18)) ∧
+      PairBox.Free.Vertex (PairBox.Free.phase z)
+'PairBox.Free.complex_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MAAT.Fock.Cap.AB.full_new (X : MAAT.Four) (n : MAAT.N X = 1) (p : MAAT.Fermion.p₁ X = 7 / 54) :
+  MAAT.Fermion.p₂ X < 5947 / 60750
+'MAAT.Fock.Cap.AB.full_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+MAAT.Fock.Cap.AB.full1368 (X : MAAT.Four) (n : MAAT.N X = 1) (p : MAAT.Fermion.p₁ X = 7 / 54) :
+  MAAT.Fermion.p₂ X < 11867 / 121500
+'MAAT.Fock.Cap.AB.full1368' depends on axioms: [propext, Classical.choice, Quot.sound]
+MAAT.Fock.Cap.AB.full1360 (X : MAAT.Four) (n : MAAT.N X = 1) (p : MAAT.Fermion.p₁ X = 7 / 54) :
+  MAAT.Fermion.p₂ X < 592 / 6075
+'MAAT.Fock.Cap.AB.full1360' depends on axioms: [propext, Classical.choice, Quot.sound]
+MAAT.Fock.Cap.AB.full13595 (X : MAAT.Four) (n : MAAT.N X = 1) (p : MAAT.Fermion.p₁ X = 7 / 54) :
+  MAAT.Fermion.p₂ X < 189413 / 1944000
+'MAAT.Fock.Cap.AB.full13595' depends on axioms: [propext, Classical.choice, Quot.sound]
+MAAT.Fock.Cap.AB.full13592 (X : MAAT.Four) (n : MAAT.N X = 1) (p : MAAT.Fermion.p₁ X = 7 / 54) :
+  MAAT.Fermion.p₂ X < 118373 / 1215000
+'MAAT.Fock.Cap.AB.full13592' depends on axioms: [propext, Classical.choice, Quot.sound]
+MAAT.Fock.Cap.AB.full191 (X : MAAT.Four) (n : MAAT.N X = 1) (p : MAAT.Fermion.p₁ X = 7 / 54) :
+  MAAT.Fermion.p₂ X < 191 / 1944
+'MAAT.Fock.Cap.AB.full191' depends on axioms: [propext, Classical.choice, Quot.sound]
+MAAT.Fock.Cap.AB.full143 (X : MAAT.Four) (n : MAAT.N X = 1) (p : MAAT.Fermion.p₁ X = 7 / 54) :
+  MAAT.Fermion.p₂ X < 143 / 1458
+'MAAT.Fock.Cap.AB.full143' depends on axioms: [propext, Classical.choice, Quot.sound]
+MAAT.Fock.Cap.full9575 (X : MAAT.Four) (n : MAAT.N X = 1) (p : MAAT.Fermion.p₁ X = 7 / 54) :
+  MAAT.Fermion.p₂ X < 95.75 / 972
+'MAAT.Fock.Cap.full9575' depends on axioms: [propext, Classical.choice, Quot.sound]
+MAAT.Fock.Cap.full96 (X : MAAT.Four) (n : MAAT.N X = 1) (p : MAAT.Fermion.p₁ X = 7 / 54) : MAAT.Fermion.p₂ X < 96 / 972
+'MAAT.Fock.Cap.full96' depends on axioms: [propext, Classical.choice, Quot.sound]
+MAAT.Fock.Cap.full287 (X : MAAT.Four) (n : MAAT.N X = 1) (p : MAAT.Fermion.p₁ X = 7 / 54) :
+  MAAT.Fermion.p₂ X < 287 / 2916
+'MAAT.Fock.Cap.full287' depends on axioms: [propext, Classical.choice, Quot.sound]
+MAAT.Fock.Cap.AB.full4 (X : MAAT.Four) (n : MAAT.N X = 1) (p : MAAT.Fermion.p₁ X = 7 / 54) :
+  MAAT.Fermion.p₂ X < 4763 / 48600
+'MAAT.Fock.Cap.AB.full4' depends on axioms: [propext, Classical.choice, Quot.sound]
+MAAT.Fock.Cap.AB.reach_purity (X : MAAT.Four) (n : MAAT.N X = 1) (p : MAAT.Fermion.p₁ X = 7 / 54)
+  (lo : 0 ≤ 8 / 3 - MAAT.Fock.Cut.H X) (defect : 8 / 3 - MAAT.Fock.Cut.H X ≤ 1e-2 * MAAT.Fock.Cap.O X)
+  (pos : 0 < MAAT.Fock.Cap.O X) (tiny : MAAT.Fock.Cap.O X ≤ 3e-3) : MAAT.Fermion.p₂ X < 89 / 972
+'MAAT.Fock.Cap.AB.reach_purity' depends on axioms: [propext, Classical.choice, Quot.sound]

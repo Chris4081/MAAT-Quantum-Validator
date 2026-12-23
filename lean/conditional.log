@@ -1,0 +1,30 @@
+# Variation21/Combine.lean
+'Variation.Cap.scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+# Projection21/Global.lean
+'Project.Cap.scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+# papers/addendum/verification/Bound9256.lean
+'DoubleStep.scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+# research/purity/lean/Bound.lean
+'SharedR.scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+# research/purity/lean/NewBound.lean
+'Sharper.scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+# research/purity/lean/Bound91.lean
+'PositiveCap.scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+# research/purity/lean/Global.lean
+'SharedCap.scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+# research/purity/lean/FreshGlobal.lean
+'FreshCap.scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+# VSharp23/Combine.lean
+'Match9.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+# VStability23/Link.lean
+'Stability.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+# VStability23/Strong.lean
+'Strong.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+# VStability23/Link.lean
+'Stability.no9D' depends on axioms: [propext, Classical.choice, Quot.sound]
+# VStability23/Signed.lean
+'Signed.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+# VStability23/Strong.lean
+'Strong.tenB' depends on axioms: [propext, Classical.choice, Quot.sound]
+# VStability23/TenC.lean
+'TenC.joint' depends on axioms: [propext, Classical.choice, Quot.sound]

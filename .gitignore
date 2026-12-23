@@ -1,0 +1,14 @@
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+.DS_Store
+*.egg-info/
+build/
+dist/
+local/
+.env*
+MQV-report.*
+MQV-search.json
+Candidate.lean
