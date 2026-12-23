@@ -1,11 +1,12 @@
 # MAAT Quantum Validator · MQV 1.0
 
-**Mathematical Consistency Checks for Fermionic Quantum States**  
+**Mathematical Consistency Checks for Fermionic Quantum States**
+
 Christof Krieg · Independent Researcher, Germany · 23 December 2026
 
 MQV checks necessary conditions for four fermions in four to ten orbitals. Use a pure state, one or both reduced density matrices, or scalar measurements. A valid normalized four-form supplies an explicit state. Passing scalar or matrix tests alone leaves the representability question open.
 
-[Deutscher Schnellstart](docs/START_DE.md) · [Input conventions and API](docs/GUIDE.md) · [Scientific audit](docs/AUDIT.md) · [Evidence catalogue](docs/BOUNDS.md) · [Reproduction](docs/REPRODUCE.md)
+[Deutsch](README.de.md) · [Deutscher Schnellstart](docs/START_DE.md) · [Input conventions and API](docs/GUIDE.md) · [Scientific audit](docs/AUDIT.md) · [Evidence catalogue](docs/BOUNDS.md) · [Reproduction](docs/REPRODUCE.md)
 
 [Sample PDF report](docs/Example_Report.pdf)
 
@@ -32,7 +33,7 @@ python3 -m venv .venv
 ## First experiment
 
 1. Open **Pair Structure**. The heavy edge carries weight 1/2, each other edge 1/18.
-2. Select **Compare** in the projection panel. Reversing the sign on the heavy edge preserves the one-body matrix. The two purities change from 89/972 to 65/972.
+2. Select **Compare** in the projection panel. Reversing the sign on the heavy edge preserves the one-body matrix. The two-body purity changes from 89/972 to 65/972.
 3. Choose **Scalar candidate**. This gives 90/972 at the same one-body purity. No pair amplitudes are supplied. The paired theorem is inapplicable and the unrestricted target stays blue.
 4. Choose **Affine violation**, then **With measurement uncertainty**. Compare FAIL and INCONCLUSIVE. Select a check to open its formula and evidence.
 5. Export JSON to retain the full input, matrices, error policy and theorem metadata. Search runs have a separate JSON download for the final vectors.

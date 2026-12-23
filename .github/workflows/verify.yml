@@ -1,0 +1,44 @@
+name: Verify Quantum Validator
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Check sources, mathematical tests and archive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verify the source manifest and entry points
+        run: |
+          sha256sum --quiet -c SHA256SUMS
+          python3 scripts/check_repo.py
+          test -x Start_MAAT_Quantum.command
+          bash -n Start_MAAT_Quantum.command
+          node --check frontend/app.js
+      - name: Install test dependencies
+        run: |
+          python3 --version
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r requirements-test.txt
+      - name: Run tests including both exact certificate checks
+        run: .venv/bin/python -m pytest -q
+      - name: Rebuild the source distribution and check its contents
+        run: |
+          python3 scripts/package.py
+          git diff --exit-code -- SHA256SUMS
+          cd dist
+          sha256sum --quiet -c *.zip.sha256
+          unzip -tq *.zip

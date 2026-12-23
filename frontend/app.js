@@ -204,7 +204,7 @@ function form(){
 }
 function wire(){
  if($('#d')&&page===1)$('#kind').onchange=()=>{if(read('kind')==='pairs')$('#d').value=10}
- 
+
  if($('#filter'))$('#filter').onchange=e=>{filter=e.target.value;e.target.closest('section').outerHTML=checks();wire()}
  if($('#plot')){
  const svg=$('#plot'),o=$('.plot output')

@@ -45,8 +45,12 @@ The second route was tested in this round. The clean full-library rebuild option
 
 For an exported vector run `lake env lean /absolute/path/to/Candidate.lean` inside a working Lean/Mathlib checkout. The sample ten-orbital search yielded a list of length 210. This file only represents its numerical data. Supplying a theorem connecting a candidate to purity and exact normalization is future work.
 
+## Repository checks
+
+A Git checkout supports `python3 scripts/check_repo.py`. This checks the tracked paths against the archive list, compares each source hash and resolves local documentation paths. The original source archive at the first commit remains separate from the repository edition. The repository adds bilingual navigation, automated tests on GitHub and packaging checks. The workflow runs the Python suite including the exact certificate checks. Browser tests and the optional full Lean rebuild are separate procedures.
+
 ## Packaging and privacy
 
-Run `python3 scripts/package.py` from the project directory to generate a versioned archive and its SHA-256 digest in the parent directory. The explicit distribution list excludes virtual environments, credentials, local exports, unrelated research and repository history. Review this list and all metadata before releasing any public copy. A standalone mathematical wheel can be built with `python3 -m pip wheel --no-deps .`. It is intentionally smaller than the source distribution.
+Run `python3 scripts/package.py` from the project directory to generate a versioned archive and its SHA-256 digest in the ignored `dist/` directory. The explicit distribution list excludes virtual environments, credentials, local exports, unrelated research and repository history. Review this list and all metadata before releasing any public copy. A standalone mathematical wheel can be built with `python3 -m pip wheel --no-deps .`. It is intentionally smaller than the source distribution.
 
 The server binds to IPv4 loopback, checks host and origin and accepts no Lean or shell execution over HTTP. It is designed for one trusted local user. It has no authentication or protection against other programs running on the same host. Keep it off shared networks and do not forward its port. Inputs and runs are held in memory. Saved files, reports, browser history and downloads may persist. In particular every report includes the original input.

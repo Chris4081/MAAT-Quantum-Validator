@@ -7,6 +7,10 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = "MAAT-Quantum-Validator-1.0.0"
 FILES = """
 .gitignore
+.gitattributes
+.github/workflows/verify.yml
+README.de.md
+scripts/check_repo.py
 LICENSE
 NOTICE.md
 README.md
@@ -94,7 +98,8 @@ if __name__ == "__main__":
         sha(blob) + "  " + name + "\n" for name, blob in data.items()
     ).encode()
     (ROOT / "SHA256SUMS").write_bytes(data["SHA256SUMS"])
-    out = ROOT.parent / (NAME + ".zip")
+    (ROOT / "dist").mkdir(exist_ok=True)
+    out = ROOT / "dist" / (NAME + ".zip")
     with zipfile.ZipFile(out, "w") as archive:
         for name, blob in data.items():
             f = zipfile.ZipInfo(NAME + "/" + name, (2026, 12, 23, 0, 0, 0))
