@@ -160,6 +160,8 @@ def examples():
         "slater": state([1] + [0] * 209),
         "yang": state([1] * 10, pair=True),
         "comparison": state([-3] + [1] * 9, pair=True),
+        "phases": state([np.sqrt(197 / 13), 1, 1, 3, -1, 3, 1, 1, -1, 1], pair=True),
+        "limit": measured("7/54", "90.69808/972"),
         "random": state(g.normal(size=210) + 1j * g.normal(size=210)),
         "invalid": dict(
             kind="density",

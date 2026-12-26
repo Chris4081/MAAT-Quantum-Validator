@@ -1,0 +1,105 @@
+MAAT-SO10-Lean 7820c85b1991fb228fa893ec8edecbff2492886a
+
+research/transfers/verification.txt
+CPair.classification (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) :
+  36 * Paper16.P₂ x ≤ 1 + 20 * Paper16.P₁ x ∧
+    (36 * Paper16.P₂ x = 1 + 20 * Paper16.P₁ x ↔ Slater.SlaterOrbit x ∨ YangOrbit.Yang x)
+'CPair.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+research/transfers/verification.txt
+ParticleHole.maximum {n d : ℕ} (hn : 2 ≤ n) (h : n ≤ d) (hd : d ≤ 9) (p q : ℝ) :
+  IsGreatest (ParticleHole.fibre (Fin d) n p) q ↔
+    ↑n - ↑n ^ 2 * p ∈ Set.Icc 0 (ParticleHole.cap d (min n (d - n))) ∧ q = ParticleHole.boundary d n p
+'ParticleHole.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+research/tangent/audit/statements.txt
+Seven.unrestrictedTight (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) :
+  972 * Paper16.P₂ x < 90.69808
+'Seven.unrestrictedTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+research/tangent/audit/statements.txt
+Seven.tensorMaximumTight :
+  ∃ m,
+    IsGreatest {q | ∃ ψ, Purity16.Alternating ψ ∧ Purity16.normalized ψ ∧ Purity16.p₁ ψ = 7 / 54 ∧ Purity16.p₂ ψ = q}
+        m ∧
+      89 / 972 ≤ m ∧ m < 90.69808 / 972
+'Seven.tensorMaximumTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+research/transfers/verification.txt
+CPair.unrestricted915475 (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) :
+  972 * Paper16.P₂ x < 91.5475
+'CPair.unrestricted915475' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+research/channels/audit/statements.txt
+K27.groups (X : Purity16.Space) :
+  K27.loss X =
+    K27.squares K27.two K27.key (K27.A X) (K27.B X) + K27.squares K27.four K27.key (K27.A X) (K27.B X) +
+      K27.rectangle K27.two K27.four (K27.A X) (K27.B X)
+'K27.groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+research/channels/audit/statements.txt
+K27.lower (X : Purity16.Space) :
+  K27.mismatch K27.two K27.four (K27.A X) (K27.B X) ≤ K27.rectangle K27.two K27.four (K27.A X) (K27.B X) ∧
+    K27.rectangle K27.two K27.four (K27.A X) (K27.B X) ≤ K27.loss X
+'K27.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+research/channels/audit/statements.txt
+KPair.example27 :
+  FieldHessian.N (KPair.X 0) = 1 ∧
+    Paper16.P₁ (KPair.X 0) = 7 / 54 ∧
+      (∀ (i : Mix26.Idx) (v : ℝ), Paper16.P₂ (KPair.rotate (KPair.X 0) (KPair.ax i v)) ≤ Paper16.P₂ (KPair.X 0)) ∧
+        (∀ (j : Mix26.Idx) (v : ℝ),
+            Paper16.P₂ (KPair.rotate (KPair.X 0) (KPair.sc (Mix26.setOfIdx j) v)) ≤ Paper16.P₂ (KPair.X 0)) ∧
+          (∀ (v : ℝ),
+              0 < v →
+                v < Real.pi →
+                  Paper16.P₂ (KPair.X 0) <
+                    Paper16.P₂ (KPair.rotate (KPair.X 0) (KPair.sc {0, 4, 5, 6} v - KPair.sc {2, 4, 5, 8} v))) ∧
+            ∀ (k : ℝ), ¬Connect.Slope (KPair.X 0) k
+'KPair.example27' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+verification/projection/types.txt
+FullPf.full_profile.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (D : Matrix M M K) (r : ℕ)
+  (hr : 0 < r) (hD : D.transpose = -D) (hd : 2 * r ≤ D.rank) :
+  0 < FullPf.scale D r ∧
+    (∀ (q : ℝ), (∃ F, FullPf.mass F = 1 ∧ FullPf.p D F = q) ↔ q ∈ Set.Icc 0 (FullPf.scale D r * FullPf.P r)) ∧
+      (∀ q ∈ Set.Icc 0 (FullPf.scale D r * FullPf.P r),
+          FullPf.u r (FullPf.scale D r) q ∈ Set.Icc 0 (PCT.Profil.tip (FullPf.idx r)) ∧
+            ∀ x ∈ Set.Icc 0 (PCT.Profil.tip (FullPf.idx r)),
+              q ^ 2 = FullPf.scale D r ^ 2 * FullPf.L r ^ 2 * PCT.Profil.psi (FullPf.idx r) x ↔
+                x = FullPf.u r (FullPf.scale D r) q) ∧
+        (∀ (F : Matrix (FullPf.Rows r) M K), 0 < FullPf.p D F → DifferentiableAt ℝ (FullPf.pFun D) (FullPf.pack F)) ∧
+          (∀ q ∈ Set.Ioc 0 (FullPf.scale D r * FullPf.P r),
+              IsGreatest (FullPf.gradSq D '' FullPf.level D r q) (FullPf.G r (FullPf.scale D r) q) ∧
+                FullPf.maximum D r q =
+                  FullPf.scale D r ^ 2 * FullPf.maximum (FullPf.std K r) r (q / FullPf.scale D r)) ∧
+            ∀ q ∈ Set.Icc 0 (FullPf.scale D r * FullPf.P r),
+              ∀ q' ∈ Set.Icc 0 (FullPf.scale D r * FullPf.P r),
+                IsLeast (FullPf.distances D r q q') |FullPf.T r (FullPf.scale D r) q - FullPf.T r (FullPf.scale D r) q'|
+'FullPf.full_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+verification/projection/types.txt
+FullPf.zero_maximum.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  (hr : 0 < r) (hD : D.transpose = -D) (hd : 2 * r ≤ D.rank) :
+  IsGreatest (FullPf.localSlope D '' FullPf.level D r 0) (FullPf.scale D r * FullPf.L r)
+'FullPf.zero_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+verification/projection/types.txt
+FullPf.low_rank.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  (hD : D.transpose = -D) (hd : D.rank < 2 * r) :
+  FullPf.scale D r = 0 ∧
+    (∀ (F : Matrix (FullPf.Rows r) M K), FullPf.p D F = 0) ∧ ∀ (x : FullPf.Space K r M), HasFDerivAt (FullPf.pFun D) 0 x
+'FullPf.low_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+verification/projection/types.txt
+FullPf.detector_dimension.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {E : Type u_3} [RCLike K] [Fintype M] {r : ℕ}
+  [AddCommGroup E] [Module K E] [Module.Finite K E] {D : Matrix M M K} (hD : D.transpose = -D) (hle : 2 * r ≤ D.rank)
+  (L : Matrix (FullPf.Rows r) M K →ₗ[K] E)
+  (hz : ∀ (X Y : Matrix (FullPf.Rows r) M K), L X = L Y → FullPf.p D X = 0 → FullPf.p D Y = 0) :
+  2 * r * D.rank ≤ Module.finrank K E
+'FullPf.detector_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+research/tangent/audit/statements.txt
+Attack91.unrestricted91 (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) :
+  972 * Paper16.P₂ x < 91
+'Attack91.unrestricted91' depends on axioms: [propext, Classical.choice, Quot.sound]

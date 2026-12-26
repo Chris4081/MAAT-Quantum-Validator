@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "maat-quantum-validator"
-version = "1.0.0"
+version = "1.1.0"
 description = "Mathematical Consistency Checks for Fermionic Quantum States"
 authors = [{name="Christof Krieg"}]
 requires-python = ">=3.11"

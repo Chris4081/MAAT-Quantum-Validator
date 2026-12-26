@@ -4,7 +4,7 @@ from pathlib import Path
 import hashlib, zipfile, stat
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "MAAT-Quantum-Validator-1.0.0"
+NAME = "MAAT-Quantum-Validator-1.1.0"
 FILES = """
 .gitignore
 .gitattributes
@@ -24,11 +24,19 @@ backend/app.py
 frontend/index.html
 frontend/style.css
 frontend/app.js
+frontend/research.js
 frontend/mark.svg
 frontend/papers/01_Affine_Purity.pdf
 frontend/papers/02_Pair_Maximum.pdf
 frontend/papers/03_Local_Crossing.pdf
 frontend/papers/04_Nine_and_Ten.pdf
+frontend/papers/05_Pfaffian_Profiles.pdf
+lean/updates.log
+scripts/check_evidence.py
+mqv/pfaffian.py
+tests/test_update.py
+docs/PFAFFIAN.md
+docs/Pfaffian.png
 lean/Check.lean
 lean/core.log
 lean/conditional.log
@@ -67,7 +75,7 @@ docs/tests.log
 """.split()
 FILES += [
     "examples/" + k + ".json"
-    for k in "comparison extremal invalid mixed random scalar slater uncertain violation yang".split()
+    for k in "comparison extremal invalid mixed limit phases random scalar slater uncertain violation yang".split()
 ]
 
 
@@ -102,7 +110,7 @@ if __name__ == "__main__":
     out = ROOT / "dist" / (NAME + ".zip")
     with zipfile.ZipFile(out, "w") as archive:
         for name, blob in data.items():
-            f = zipfile.ZipInfo(NAME + "/" + name, (2026, 12, 23, 0, 0, 0))
+            f = zipfile.ZipInfo(NAME + "/" + name, (2026, 12, 26, 0, 0, 0))
             f.create_system = 3
             f.external_attr = (
                 stat.S_IFREG | (0o755 if name.endswith(".command") else 0o644)

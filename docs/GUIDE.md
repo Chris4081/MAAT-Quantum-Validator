@@ -34,6 +34,16 @@ Scalar fields are optional individually. A list `occupations` has d entries, eac
 
 Use `field="real"` only for a known real representative. For an explicit state the actual entries determine realness. Measurements and marginals default to `pure=false`. The example selector supplies the hypotheses of each example. Mixed and pure data should be rechecked whenever one changes these settings.
 
+## Fixed purity and channel diagnostics
+
+For a pure ten-orbital input with exact p₁ = 7/54 and u₁ = 0, `global_window` records the score 972p₂, its interval and the signed margin in these scaled units. The `global` check uses the unscaled p₂ margin like the other scalar checks. A closed interval strictly below the upper bound passes. An interval whose lower endpoint is at or above the bound fails. Any other intersection is inconclusive. Use strings for exact fractions and decimals. A rounded p₁, a floating density matrix or an interval containing 7/54 does not establish exact membership. The dashboard's separate affine margin remains relative to the affine line.
+
+For a valid ten-orbital state `channels` splits the input by even and odd occupation of orbitals 0–3. The 45 eight-orbital coordinates of each exterior square contain 24 forced zeros. The 21 remaining coordinates yield 210 squared minors. The reported Gram difference is checked against the three sums. The mixed sum is checked against its sector norm lower bound. Near zero the Gram difference can be slightly negative from rounding.
+
+For paired amplitudes `pair.cut_phases` records a sweep of 210 even-cut rotations at +π/2 and the separate and joint results for 0456 at +π/2 and 2458 at −π/2. Only the exact algebraic example has the recorded all-angle guarantee. The numerical preview uses the actual p₁ of the loaded vector.
+
+An optional `sector_matrix` supplies a normalized-state sector with its original mass. Send only `F`, `D`, `normalize` and `target` to `POST /api/pfaffian`. See the [matrix guide](PFAFFIAN.md) for units, examples and edge cases.
+
 ## Files
 
 - Full JSON objects carry the input settings. A JSON report can be reloaded through its `inputs` field. A bare JSON array uses the active input target.

@@ -73,6 +73,9 @@ def rows(a):
         )
     for k in [
         "runtime",
+        "global_window",
+        "channels",
+        "sector_matrix",
         "exact",
         "occupations",
         "entropy",

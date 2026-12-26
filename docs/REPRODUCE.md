@@ -24,9 +24,20 @@ For the desktop smoke test, start MQV, install Chrome and run the following in a
 MQV_SCREENSHOTS=local/ui .venv/bin/python scripts/smoke.py
 ```
 
-The test starts an isolated temporary Chrome profile. It visits all ten views at widths of 1420 and 390 pixels and checks for overflow, compares two inputs, imports CSV, runs the lab, downloads all five reports and saves Candidate.lean. It does not publish or visit external links. To use a nondefault port, set MQV_URL including the trailing slash. The example report in this distribution uses the ten raw pair amplitudes.
+The test starts an isolated temporary Chrome profile. It visits all eleven views at widths of 1420 and 390 pixels and checks for overflow, compares two inputs, imports CSV, runs the lab, downloads all five reports, checks the Pfaffian panel and its JSON export, and saves Candidate.lean. It does not publish or visit external links. To use a nondefault port, set MQV_URL including the trailing slash. The example report in this distribution uses the ten raw pair amplitudes.
 
-## Lean
+## Additional evidence in 1.1
+
+The [update log](../lean/updates.log) contains 13 distinct theorem types and axiom lists from MAAT-SO10-Lean at `7820c85b1991fb228fa893ec8edecbff2492886a`. A single theorem may support more than one catalogue entry. The first command checks internal agreement. The second reads the recorded Git objects directly and compares every extract to its upstream log and declaration name. It requires a local repository containing the revision.
+
+```sh
+python3 scripts/check_evidence.py
+python3 scripts/check_evidence.py /path/to/MAAT-SO10-Lean
+```
+
+Neither command recompiles Lean. For a new proof build, use the referenced project's REPRODUCIBILITY.md at that revision, covering the transfers, tangent and channel development and the separate ProjectionCompatibility library. This validator's lightweight workflow runs the local extract check and the Python suite. It has no dependency on another checkout or network access to the proof repository. The web download combines the original query results with the update log.
+
+## Original Lean core
 
 The reference development pins Lean 4.24.0 and its Mathlib revision through lake-manifest.json. Install Git and Elan and make the `lake` command available. Get a local copy of [MAAT-SO10-Lean](https://github.com/Chris4081/MAAT-SO10-Lean) containing revision `f3c681c0a8154805ce28642311699495379a6666`. The default route creates an isolated temporary archive, retrieves the dependency cache, builds both libraries, then runs the 19 core queries. It can take substantial time and disk space. Only use a trusted source checkout and dependencies.
 

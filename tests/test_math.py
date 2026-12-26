@@ -172,7 +172,7 @@ def test_flags():
     assert status(validate(ex["scalar"]), "conjecture") == "RESEARCH"
     r = validate(dict(ex["scalar"], p2="92/972"))
     assert status(r, "fresh") == "RESEARCH" and status(r, "pair") == "NOT APPLICABLE"
-    assert "FAIL" not in r.dump()["counts"]
+    assert status(r, "global") == "FAIL"
     assert status(validate(dict(ex["scalar"], p2="143/1458")), "upperC") == "FAIL"
     assert status(validate(dict(ex["scalar"], p1=7 / 54)), "fresh") == "INCONCLUSIVE"
     assert (

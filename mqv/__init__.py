@@ -10,9 +10,10 @@ from .states import pair_index as dm_pair_indices
 from . import density as dm
 from .bounds import REG, EPS, rational, evaluate
 from .certificates import pair_data
-from .invariants import holes, wedge, blocks
+from .invariants import holes, wedge, blocks, channel_loss, cut_phases
+from . import pfaffian
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 
 @dataclass
@@ -42,6 +43,9 @@ class Result:
     W: float | None = None
     deletion: list = field(default_factory=list)
     slice: bool = False
+    global_window: dict | None = None
+    channels: dict | None = None
+    sector_matrix: dict | None = None
 
     def add(self, id, status, margin=None, note=""):
         rule = REG[id]
@@ -119,7 +123,7 @@ class Validator:
         if obj.get("field", "complex") not in ("real", "complex"):
             raise ValueError("Unknown field")
         if obj.get("N", 4) != 4:
-            raise ValueError("MQV 1.0 supports N=4 only")
+            raise ValueError("MQV supports N=4 only")
         kind = obj.get("kind", "measure")
         d = obj.get("d")
         if kind in ("state", "pairs"):
@@ -311,6 +315,7 @@ class Validator:
                     f"fixed cut H={float(H):.8g}, o={float(odd):.8g}",
                 )
             if r.pair is not None:
+                r.pair["cut_phases"] = cut_phases(x[dm_pair_indices()], float(p))
                 if r.slice:
                     a = [
                         Fraction(float(z.real)) ** 2 + Fraction(float(z.imag)) ** 2
@@ -361,6 +366,14 @@ class Validator:
             if d in (8, 9):
                 r.ineq("delete", 4 - 16 * float(p) - 2 * r.W)
             if d == 10:
+                c = r.channels = channel_loss(x)
+                r.residual("cauchy", c["residual"], "15 + 105 + 90 squared minors")
+                r.residual(
+                    "mismatch",
+                    max(0.0, c["lower"] - c["squares"][2], c["squares"][2] - c["loss"]),
+                    "cut 0123",
+                )
+                r.sector_matrix = pfaffian.sector(x)
                 z = r.blocks = blocks(x, g1, obj.get("ell"))
                 L = z["L4"]
                 r.ineq("block", (4 - L) ** 2 / 4 - z["v"] ** 2 - 2 * z["y"] ** 2)

@@ -81,7 +81,7 @@ def evaluate(result, p, q, u, v, pure, real, exact):
         )
         check("two", decision, min(q - lo, Q(1, 6) - q))
     if not pure or p is None or q is None or p + u < low - EPS or p - u > hi + EPS:
-        for i in ["aff", "pair", "fresh", "conjecture"]:
+        for i in ["aff", "pair", "global", "target", "fresh", "conjecture"]:
             check(i, "NOT APPLICABLE", note="pure + p₁ + p₂ required in domain")
         return
     l, h = max(low, min(hi, p - u)), min(hi, max(low, p + u))
@@ -156,7 +156,7 @@ def evaluate(result, p, q, u, v, pure, real, exact):
     locked = exact and p == TARGET and not u
     near = abs(float(p - TARGET)) <= float(u) + EPS
     if not locked:
-        for i in ["pair", "fresh", "conjecture"]:
+        for i in ["pair", "global", "target", "fresh", "conjecture"]:
             check(
                 i,
                 "INCONCLUSIVE" if near else "NOT APPLICABLE",
@@ -174,16 +174,21 @@ def evaluate(result, p, q, u, v, pure, real, exact):
         if r["status"] == "FORMAL_CONDITIONAL":
             check(i, "RESEARCH", a, "additional geometric inputs required")
         else:
-            state = (
-                "PASS"
-                if a > v
-                else "FAIL"
-                if a + v < -EPS or (a + v == 0 and not v)
-                else "INCONCLUSIVE"
-            )
+            # Here p and q are rational. The endpoint is excluded, even when
+            # it is the lower end of an uncertainty interval.
+            state = "PASS" if a > v else "FAIL" if a + v <= 0 else "INCONCLUSIVE"
             check(i, state, a, "strict")
-    for i, cap in [("conjecture", PAIR), ("target", Q(91, 972))]:
-        check(i, "RESEARCH", cap - q, "open in the unrestricted space")
+            if i == "global":
+                result.global_window = dict(
+                    score=float(972 * q),
+                    interval=[float(972 * (q - v)), float(972 * (q + v))],
+                    upper=float(972 * ratio(r["cap"])),
+                    margin=float(972 * a),
+                    strict=True,
+                    status=state,
+                    theorem=r["theorem"],
+                )
+    check("conjecture", "RESEARCH", PAIR - q, "open in the unrestricted space")
     if result.pair is None:
         check("pair", "NOT APPLICABLE", note="requires ten explicit paired amplitudes")
         check("gap", "NOT APPLICABLE")

@@ -4,7 +4,7 @@ import numpy as np
 from fastapi import FastAPI, Request, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
-from mqv import Validator, examples, __version__
+from mqv import Validator, examples, __version__, pfaffian
 from mqv.bounds import REG
 from mqv.states import array
 from mqv.optimization import search, Halt, lean_vector
@@ -74,6 +74,7 @@ def info():
         dict(
             version=__version__,
             examples=examples(),
+            pfaffian=pfaffian.samples(),
             rules=REG,
             papers=[p.name for p in sorted((ROOT / "frontend/papers").glob("*.pdf"))],
         )
@@ -83,6 +84,20 @@ def info():
 @app.post("/api/validate")
 def validate(data: dict):
     return reply(validator.validate(data).dump())
+
+
+@app.post("/api/pfaffian")
+def matrix_profile(data: dict):
+    if set(data) - {"F", "D", "normalize", "target"}:
+        raise ValueError("Supply F, D and optionally normalize and target")
+    return reply(
+        dict(
+            version=__version__,
+            inputs=data,
+            result=pfaffian.profile(**data),
+            theorems={k: REG[k] for k in ("pfProfile", "pfZero", "pfLow", "pfDim")},
+        )
+    )
 
 
 @app.post("/api/compare")
@@ -128,7 +143,11 @@ def lean(data: dict):
 @app.get("/api/core")
 def core():
     return attachment(
-        (ROOT / "lean/core.log").read_bytes(), "MQV-Lean.txt", "text/plain"
+        (ROOT / "lean/core.log").read_bytes()
+        + b"\n\n"
+        + (ROOT / "lean/updates.log").read_bytes(),
+        "MQV-Lean.txt",
+        "text/plain",
     )
 
 

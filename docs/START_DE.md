@@ -6,6 +6,12 @@ Doppelklick auf **Start_MAAT_Quantum.command** im Projektordner. Die erste Einri
 
 Unter **Paarstruktur** auf **Vergleichen** klicken. Beim Vergleichszustand A wurde nur das Vorzeichen der schwersten Kante umgedreht. Die gesamte Matrix γ₁ bleibt gleich. Bei γ₂ beträgt der Abstand in der Frobeniusnorm rund 0,19245. Die Zweiteilchenreinheit sinkt von 89/972 auf 65/972. Diese Messung illustriert den Informationsverlust der Projektion.
 
+## Drei weitere Experimente
+
+1. **Purity Explorer** mit zehn Orbitalen und reinem Zustand öffnen. Gib exakt `7/54` und `90.69808/972` ein. Die Grenze ist strikt und der Wert fällt durch. Mit `90/972` besteht diese Einzelprüfung. Ob so ein Zustand existiert, bleibt offen.
+2. Unter **Paarstruktur** das Phasenbeispiel laden. Die beiden ausgewählten Drehungen helfen nur gemeinsam. Die irrationale Startamplitude ist im Browser gerundet, daher bleibt die exakte Prüfung bei `7/54` für diesen Vektor inaktiv.
+3. Im [Pfaffian-Profil](PFAFFIAN.md) das Beispiel **Komplexe Phase** öffnen. Der Pfaffian ist rein imaginär. Sein Betrag erreicht trotzdem ½. Beim **Nullniveau** ist die gesondert berechnete Steigung entscheidend.
+
 ## Eigene Daten
 
 - **Quantenzustand** bietet die vollständige Slater-Basis und zehn Paaramplituden. Bei d = 10 erwartet die erste Darstellung 210 Werte. Ein vollständiger antisymmetrischer Tensor ist ebenso möglich. Mit dem Häkchen erlaubt man das Teilen durch die Norm. Die Ausgangsnorm bleibt im Bericht.

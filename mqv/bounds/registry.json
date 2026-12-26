@@ -234,14 +234,19 @@
   "assumptions": "pure • d=10 • trace 1",
   "field": "ℝ, ℂ",
   "domain": "N=4 • pure • d=10 • trace 1",
-  "status": "ANALYTICAL",
+  "status": "FORMAL_VERIFIED",
   "reference": "I (1), pp. 3–6",
-  "module": null,
-  "theorem": null,
-  "statement": null,
-  "axioms": null,
-  "commit": null,
-  "checked": "2026-12-23"
+  "module": "research/transfers/Affine/Classification.lean",
+  "theorem": "CPair.classification",
+  "statement": "CPair.classification (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) :\n  36 * Paper16.P₂ x ≤ 1 + 20 * Paper16.P₁ x ∧\n    (36 * Paper16.P₂ x = 1 + 20 * Paper16.P₁ x ↔ Slater.SlaterOrbit x ∨ YangOrbit.Yang x)",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "source_log": "research/transfers/verification.txt"
  },
  {
   "id": "eq",
@@ -270,14 +275,19 @@
   "assumptions": "pure • d=10 • trace 1",
   "field": "ℝ, ℂ",
   "domain": "N=4 • pure • d=10 • trace 1",
-  "status": "ANALYTICAL",
+  "status": "FORMAL_VERIFIED",
   "reference": "I pp. 3–6",
-  "module": null,
-  "theorem": null,
-  "statement": null,
-  "axioms": null,
-  "commit": null,
-  "checked": "2026-12-23"
+  "module": "research/transfers/Affine/Classification.lean",
+  "theorem": "CPair.classification",
+  "statement": "CPair.classification (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) :\n  36 * Paper16.P₂ x ≤ 1 + 20 * Paper16.P₁ x ∧\n    (36 * Paper16.P₂ x = 1 + 20 * Paper16.P₁ x ↔ Slater.SlaterOrbit x ∨ YangOrbit.Yang x)",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "source_log": "research/transfers/verification.txt"
  },
  {
   "id": "small",
@@ -286,30 +296,40 @@
   "assumptions": "pure • d=4,5 only Δ=0; d=6 Δ≤4/3; d=7 Δ≤12/7",
   "field": "ℝ, ℂ",
   "domain": "N=4 • pure • d=4,5 only Δ=0; d=6 Δ≤4/3; d=7 Δ≤12/7",
-  "status": "ANALYTICAL",
+  "status": "FORMAL_VERIFIED",
   "reference": "IV § Duality / Nine Orbitals §1",
-  "module": null,
-  "theorem": null,
-  "statement": null,
-  "axioms": null,
-  "commit": null,
-  "checked": "2026-12-23"
+  "module": "research/transfers/Holes/Maximum.lean",
+  "theorem": "ParticleHole.maximum",
+  "statement": "ParticleHole.maximum {n d : ℕ} (hn : 2 ≤ n) (h : n ≤ d) (hd : d ≤ 9) (p q : ℝ) :\n  IsGreatest (ParticleHole.fibre (Fin d) n p) q ↔\n    ↑n - ↑n ^ 2 * p ∈ Set.Icc 0 (ParticleHole.cap d (min n (d - n))) ∧ q = ParticleHole.boundary d n p",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "source_log": "research/transfers/verification.txt"
  },
  {
   "id": "eight",
-  "name": "Eight orbitals",
+  "name": "Straight boundary for eight or nine orbitals",
   "formula": "p₂ ≤ 2p₁/3",
   "assumptions": "pure • d=8,9 • 1/8 ≤ p₁ ≤ 1/4",
   "field": "ℝ, ℂ",
   "domain": "N=4 • pure • d=8,9 • 1/8 ≤ p₁ ≤ 1/4",
-  "status": "ANALYTICAL",
+  "status": "FORMAL_VERIFIED",
   "reference": "IV Thm 1",
-  "module": null,
-  "theorem": null,
-  "statement": null,
-  "axioms": null,
-  "commit": null,
-  "checked": "2026-12-23"
+  "module": "research/transfers/Holes/Maximum.lean",
+  "theorem": "ParticleHole.maximum",
+  "statement": "ParticleHole.maximum {n d : ℕ} (hn : 2 ≤ n) (h : n ≤ d) (hd : d ≤ 9) (p q : ℝ) :\n  IsGreatest (ParticleHole.fibre (Fin d) n p) q ↔\n    ↑n - ↑n ^ 2 * p ∈ Set.Icc 0 (ParticleHole.cap d (min n (d - n))) ∧ q = ParticleHole.boundary d n p",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "source_log": "research/transfers/verification.txt"
  },
  {
   "id": "nine",
@@ -318,14 +338,19 @@
   "assumptions": "pure • d=9 • 1/9 ≤ p₁ ≤ 1/8",
   "field": "ℝ, ℂ",
   "domain": "N=4 • pure • d=9 • 1/9 ≤ p₁ ≤ 1/8",
-  "status": "ANALYTICAL",
+  "status": "FORMAL_VERIFIED",
   "reference": "IV Thm 1",
-  "module": null,
-  "theorem": null,
-  "statement": null,
-  "axioms": null,
-  "commit": null,
-  "checked": "2026-12-23"
+  "module": "research/transfers/Holes/Maximum.lean",
+  "theorem": "ParticleHole.maximum",
+  "statement": "ParticleHole.maximum {n d : ℕ} (hn : 2 ≤ n) (h : n ≤ d) (hd : d ≤ 9) (p q : ℝ) :\n  IsGreatest (ParticleHole.fibre (Fin d) n p) q ↔\n    ↑n - ↑n ^ 2 * p ∈ Set.Icc 0 (ParticleHole.cap d (min n (d - n))) ∧ q = ParticleHole.boundary d n p",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "source_log": "research/transfers/verification.txt"
  },
  {
   "id": "pair",
@@ -444,6 +469,217 @@
   "checked": "2026-12-23"
  },
  {
+  "id": "global",
+  "name": "Strict global bound",
+  "formula": "972p₂ < 90.69808",
+  "assumptions": "pure • d=10 • trace 1 • p₁ = 7/54",
+  "field": "ℝ, ℂ",
+  "domain": "N=4 • pure • d=10 • trace 1 • p₁ = 7/54",
+  "status": "FORMAL_VERIFIED",
+  "reference": "Seven • all 210 amplitudes",
+  "module": "research/tangent/Seven/GlobalBound.lean",
+  "theorem": "Seven.unrestrictedTight",
+  "statement": "Seven.unrestrictedTight (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) :\n  972 * Paper16.P₂ x < 90.69808",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "cap": "90.69808/972",
+  "source_log": "research/tangent/audit/statements.txt"
+ },
+ {
+  "id": "window",
+  "name": "Unrestricted maximum",
+  "formula": "89 ≤ 972 max p₂ < 90.69808",
+  "assumptions": "pure • d=10 • trace 1 • p₁ = 7/54",
+  "field": "ℝ, ℂ",
+  "domain": "N=4 • pure • d=10 • trace 1 • p₁ = 7/54",
+  "status": "FORMAL_VERIFIED",
+  "reference": "Seven • attained maximum, open upper endpoint",
+  "module": "research/tangent/Seven/GlobalBound.lean",
+  "theorem": "Seven.tensorMaximumTight",
+  "statement": "Seven.tensorMaximumTight :\n  ∃ m,\n    IsGreatest {q | ∃ ψ, Purity16.Alternating ψ ∧ Purity16.normalized ψ ∧ Purity16.p₁ ψ = 7 / 54 ∧ Purity16.p₂ ψ = q}\n        m ∧\n      89 / 972 ≤ m ∧ m < 90.69808 / 972",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "source_log": "research/tangent/audit/statements.txt"
+ },
+ {
+  "id": "bridge",
+  "name": "Earlier geometric proof",
+  "formula": "972p₂ < 91.5475",
+  "assumptions": "pure • d=10 • trace 1 • p₁ = 7/54",
+  "field": "ℝ, ℂ",
+  "domain": "N=4 • pure • d=10 • trace 1 • p₁ = 7/54",
+  "status": "FORMAL_VERIFIED",
+  "reference": "Joint • full geometric transfer of the earlier scalar bound",
+  "module": "research/transfers/Joint/Second.lean",
+  "theorem": "CPair.unrestricted915475",
+  "statement": "CPair.unrestricted915475 (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) :\n  972 * Paper16.P₂ x < 91.5475",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "source_log": "research/transfers/verification.txt"
+ },
+ {
+  "id": "cauchy",
+  "name": "Channel loss identity",
+  "formula": "D = S₂₂ + S₄₄ + S₂₄",
+  "assumptions": "pure vector • d=10 • 4+6 cut • A=E∧E, B=O∧O, D=‖A‖²‖B‖²−|⟨B,A⟩|²",
+  "field": "ℝ, ℂ",
+  "domain": "N=4 • pure vector • d=10 • 4+6 cut • A=E∧E, B=O∧O, D=‖A‖²‖B‖²−|⟨B,A⟩|²",
+  "status": "FORMAL_VERIFIED",
+  "reference": "K27 • 15 + 105 + 90 squared minors",
+  "module": "research/channels/loss/KChannels.lean",
+  "theorem": "K27.groups",
+  "statement": "K27.groups (X : Purity16.Space) :\n  K27.loss X =\n    K27.squares K27.two K27.key (K27.A X) (K27.B X) + K27.squares K27.four K27.key (K27.A X) (K27.B X) +\n      K27.rectangle K27.two K27.four (K27.A X) (K27.B X)",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "source_log": "research/channels/audit/statements.txt"
+ },
+ {
+  "id": "mismatch",
+  "name": "Mixed channel loss",
+  "formula": "(‖A₂‖‖B₄‖ − ‖A₄‖‖B₂‖)² ≤ S₂₄ ≤ D",
+  "assumptions": "pure vector • d=10 • 4+6 cut • A=E∧E, B=O∧O, D=‖A‖²‖B‖²−|⟨B,A⟩|²",
+  "field": "ℝ, ℂ",
+  "domain": "N=4 • pure vector • d=10 • 4+6 cut • A=E∧E, B=O∧O, D=‖A‖²‖B‖²−|⟨B,A⟩|²",
+  "status": "FORMAL_VERIFIED",
+  "reference": "K27 • 15 + 105 + 90 squared minors",
+  "module": "research/channels/loss/KChannels.lean",
+  "theorem": "K27.lower",
+  "statement": "K27.lower (X : Purity16.Space) :\n  K27.mismatch K27.two K27.four (K27.A X) (K27.B X) ≤ K27.rectangle K27.two K27.four (K27.A X) (K27.B X) ∧\n    K27.rectangle K27.two K27.four (K27.A X) (K27.B X) ≤ K27.loss X",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "source_log": "research/channels/audit/statements.txt"
+ },
+ {
+  "id": "jointPhase",
+  "name": "Two cut phases can outperform all single cuts",
+  "formula": "p₂(joint) > p₂(start) ≥ p₂(single)",
+  "assumptions": "only the exact KPair.X 0 state • opposite phases on 0456 and 2458 • 0 < angle < π",
+  "field": "ℝ, ℂ",
+  "domain": "N=4 • only the exact KPair.X 0 state • opposite phases on 0456 and 2458 • 0 < angle < π",
+  "status": "FORMAL_VERIFIED",
+  "reference": "KPair • special example, all angles for single cuts",
+  "module": "research/channels/loss/KField.lean",
+  "theorem": "KPair.example27",
+  "statement": "KPair.example27 :\n  FieldHessian.N (KPair.X 0) = 1 ∧\n    Paper16.P₁ (KPair.X 0) = 7 / 54 ∧\n      (∀ (i : Mix26.Idx) (v : ℝ), Paper16.P₂ (KPair.rotate (KPair.X 0) (KPair.ax i v)) ≤ Paper16.P₂ (KPair.X 0)) ∧\n        (∀ (j : Mix26.Idx) (v : ℝ),\n            Paper16.P₂ (KPair.rotate (KPair.X 0) (KPair.sc (Mix26.setOfIdx j) v)) ≤ Paper16.P₂ (KPair.X 0)) ∧\n          (∀ (v : ℝ),\n              0 < v →\n                v < Real.pi →\n                  Paper16.P₂ (KPair.X 0) <\n                    Paper16.P₂ (KPair.rotate (KPair.X 0) (KPair.sc {0, 4, 5, 6} v - KPair.sc {2, 4, 5, 8} v))) ∧\n            ∀ (k : ℝ), ¬Connect.Slope (KPair.X 0) k",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "source_log": "research/channels/audit/statements.txt"
+ },
+ {
+  "id": "pfProfile",
+  "name": "Pfaffian profile and projective distance",
+  "formula": "p = |Pf(2 F D Fᵀ)| ≤ M/r^r",
+  "assumptions": "Dᵀ = −D • 2r rows • r ≥ 1 • rank D ≥ 2r • unit F • gradient only at p > 0",
+  "field": "ℝ, ℂ",
+  "domain": "Dᵀ = −D • 2r rows • r ≥ 1 • rank D ≥ 2r • unit F • gradient only at p > 0",
+  "status": "FORMAL_VERIFIED",
+  "reference": "V • rectangular matrices • M is the product of the r largest pair strengths",
+  "module": "ProjectionCompatibility/Exact.lean",
+  "theorem": "FullPf.full_profile",
+  "statement": "FullPf.full_profile.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (D : Matrix M M K) (r : ℕ)\n  (hr : 0 < r) (hD : D.transpose = -D) (hd : 2 * r ≤ D.rank) :\n  0 < FullPf.scale D r ∧\n    (∀ (q : ℝ), (∃ F, FullPf.mass F = 1 ∧ FullPf.p D F = q) ↔ q ∈ Set.Icc 0 (FullPf.scale D r * FullPf.P r)) ∧\n      (∀ q ∈ Set.Icc 0 (FullPf.scale D r * FullPf.P r),\n          FullPf.u r (FullPf.scale D r) q ∈ Set.Icc 0 (PCT.Profil.tip (FullPf.idx r)) ∧\n            ∀ x ∈ Set.Icc 0 (PCT.Profil.tip (FullPf.idx r)),\n              q ^ 2 = FullPf.scale D r ^ 2 * FullPf.L r ^ 2 * PCT.Profil.psi (FullPf.idx r) x ↔\n                x = FullPf.u r (FullPf.scale D r) q) ∧\n        (∀ (F : Matrix (FullPf.Rows r) M K), 0 < FullPf.p D F → DifferentiableAt ℝ (FullPf.pFun D) (FullPf.pack F)) ∧\n          (∀ q ∈ Set.Ioc 0 (FullPf.scale D r * FullPf.P r),\n              IsGreatest (FullPf.gradSq D '' FullPf.level D r q) (FullPf.G r (FullPf.scale D r) q) ∧\n                FullPf.maximum D r q =\n                  FullPf.scale D r ^ 2 * FullPf.maximum (FullPf.std K r) r (q / FullPf.scale D r)) ∧\n            ∀ q ∈ Set.Icc 0 (FullPf.scale D r * FullPf.P r),\n              ∀ q' ∈ Set.Icc 0 (FullPf.scale D r * FullPf.P r),\n                IsLeast (FullPf.distances D r q q') |FullPf.T r (FullPf.scale D r) q - FullPf.T r (FullPf.scale D r) q'|",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "source_log": "verification/projection/types.txt"
+ },
+ {
+  "id": "pfZero",
+  "name": "Maximum local slope at zero",
+  "formula": "max slope = M 2^r / (2r−1)^(r−1/2)",
+  "assumptions": "Dᵀ = −D • 2r rows • r ≥ 1 • rank D ≥ 2r • unit F • p = 0",
+  "field": "ℝ, ℂ",
+  "domain": "Dᵀ = −D • 2r rows • r ≥ 1 • rank D ≥ 2r • unit F • p = 0",
+  "status": "FORMAL_VERIFIED",
+  "reference": "V • rectangular matrices • M is the product of the r largest pair strengths",
+  "module": "ProjectionCompatibility/Zero.lean",
+  "theorem": "FullPf.zero_maximum",
+  "statement": "FullPf.zero_maximum.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}\n  (hr : 0 < r) (hD : D.transpose = -D) (hd : 2 * r ≤ D.rank) :\n  IsGreatest (FullPf.localSlope D '' FullPf.level D r 0) (FullPf.scale D r * FullPf.L r)",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "source_log": "verification/projection/types.txt"
+ },
+ {
+  "id": "pfLow",
+  "name": "Deficient rank",
+  "formula": "p = 0 for every F",
+  "assumptions": "Dᵀ = −D • 2r rows • r ≥ 1 • rank D < 2r",
+  "field": "ℝ, ℂ",
+  "domain": "Dᵀ = −D • 2r rows • r ≥ 1 • rank D < 2r",
+  "status": "FORMAL_VERIFIED",
+  "reference": "V • rectangular matrices • M is the product of the r largest pair strengths",
+  "module": "ProjectionCompatibility/Edges.lean",
+  "theorem": "FullPf.low_rank",
+  "statement": "FullPf.low_rank.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}\n  (hD : D.transpose = -D) (hd : D.rank < 2 * r) :\n  FullPf.scale D r = 0 ∧\n    (∀ (F : Matrix (FullPf.Rows r) M K), FullPf.p D F = 0) ∧ ∀ (x : FullPf.Space K r M), HasFDerivAt (FullPf.pFun D) 0 x",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "source_log": "verification/projection/types.txt"
+ },
+ {
+  "id": "pfDim",
+  "name": "Dimension needed for linear zero detection",
+  "formula": "dim ≥ 2r rank D",
+  "assumptions": "Dᵀ = −D • 2r rows • r ≥ 1 • rank D ≥ 2r • fixed linear observation on all matrices, including non-unit inputs",
+  "field": "ℝ, ℂ",
+  "domain": "Dᵀ = −D • 2r rows • r ≥ 1 • rank D ≥ 2r • fixed linear observation on all matrices, including non-unit inputs",
+  "status": "FORMAL_VERIFIED",
+  "reference": "V • rectangular matrices • M is the product of the r largest pair strengths",
+  "module": "ProjectionCompatibility/Obstruction.lean",
+  "theorem": "FullPf.detector_dimension",
+  "statement": "FullPf.detector_dimension.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {E : Type u_3} [RCLike K] [Fintype M] {r : ℕ}\n  [AddCommGroup E] [Module K E] [Module.Finite K E] {D : Matrix M M K} (hD : D.transpose = -D) (hle : 2 * r ≤ D.rank)\n  (L : Matrix (FullPf.Rows r) M K →ₗ[K] E)\n  (hz : ∀ (X Y : Matrix (FullPf.Rows r) M K), L X = L Y → FullPf.p D X = 0 → FullPf.p D Y = 0) :\n  2 * r * D.rank ≤ Module.finrank K E",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "source_log": "verification/projection/types.txt"
+ },
+ {
   "id": "conjecture",
   "name": "Unrestricted maximum",
   "formula": "p₂ ≤ 89/972 ?",
@@ -461,19 +697,25 @@
  },
  {
   "id": "target",
-  "name": "Research milestone",
-  "formula": "972p₂ < 91 ?",
+  "name": "Earlier unrestricted bound",
+  "formula": "972p₂ < 91",
   "assumptions": "pure • d=10 • trace 1 • p₁ = 7/54",
   "field": "ℝ, ℂ",
   "domain": "N=4 • pure • d=10 • trace 1 • p₁ = 7/54",
-  "status": "CONJECTURE",
-  "reference": "Research notes",
-  "module": null,
-  "theorem": null,
-  "statement": null,
-  "axioms": null,
-  "commit": null,
-  "checked": "2026-12-23"
+  "status": "FORMAL_VERIFIED",
+  "reference": "Attack91 • unrestricted",
+  "module": "research/tangent/Attack91/Global.lean",
+  "theorem": "Attack91.unrestricted91",
+  "statement": "Attack91.unrestricted91 (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) :\n  972 * Paper16.P₂ x < 91",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commit": "7820c85b1991fb228fa893ec8edecbff2492886a",
+  "checked": "2026-12-26",
+  "cap": "91/972",
+  "source_log": "research/tangent/audit/statements.txt"
  },
  {
   "id": "full_new",

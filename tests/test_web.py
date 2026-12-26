@@ -23,7 +23,7 @@ def test_builtin(name):
     obj = r.json()
     assert (
         obj["counts"].get("FAIL", 0) > 0
-        if name in ("invalid", "violation")
+        if name in ("invalid", "violation", "limit")
         else "FAIL" not in obj["counts"]
     )
     for row in obj["checks"]:
@@ -85,7 +85,7 @@ def test_report(fmt):
     else:
         content = r.text
     for s in [
-        "1.0.0",
+        "1.1.0",
         "amplitudes",
         "7/54",
         "89/972",

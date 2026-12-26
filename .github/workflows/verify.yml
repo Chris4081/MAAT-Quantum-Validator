@@ -28,6 +28,8 @@ jobs:
           test -x Start_MAAT_Quantum.command
           bash -n Start_MAAT_Quantum.command
           node --check frontend/app.js
+          node --check frontend/research.js
+          python3 scripts/check_evidence.py
       - name: Install test dependencies
         run: |
           python3 --version
